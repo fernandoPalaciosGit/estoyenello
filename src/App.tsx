@@ -1,0 +1,90 @@
+import { Fragment, type ReactNode } from 'react'
+import { APPS } from './apps'
+import { RuedaEmociones } from './ruedas/RuedaEmociones'
+import { RuedaVida } from './ruedas/RuedaVida'
+
+interface TarjetaProps {
+  tema: 'vida' | 'emociones'
+  titulo: string
+  idioma?: string
+  texto: string
+  /** Pasos que resumen lo que hace la app, de izquierda a derecha. */
+  camino: readonly string[]
+  url: string | null
+  accion: string
+  children: ReactNode
+}
+
+const Flecha = () => (
+  <svg className="flecha" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+)
+
+function Tarjeta({ tema, titulo, idioma, texto, camino, url, accion, children }: TarjetaProps) {
+  return (
+    <article className={`tarjeta ${tema}`}>
+      {children}
+      <div className="camino">
+        {camino.map((paso, i) => (
+          <Fragment key={paso}>
+            {i > 0 && <Flecha />}
+            <span>{paso}</span>
+          </Fragment>
+        ))}
+      </div>
+      <div className="texto">
+        <h2 lang={idioma}>{titulo}</h2>
+        <p>{texto}</p>
+      </div>
+      {url ? (
+        <a className="abrir" href={url}>
+          {accion}
+        </a>
+      ) : (
+        <p className="pronto">Muy pronto</p>
+      )}
+    </article>
+  )
+}
+
+export function App() {
+  return (
+    <div className="pagina">
+      <header>
+        <h1>Estoy en ello</h1>
+        <p>Dos ruedas para pararte un momento: una para ver cómo va tu vida y otra para ponerle nombre a lo que sientes.</p>
+      </header>
+      <main>
+        <Tarjeta
+          tema="vida"
+          titulo="Rueda de la vida"
+          texto="Puntúa ocho áreas, mira la forma que dibujan y elige un paso pequeño para una de ellas."
+          camino={['Ocio, 3', 'Retomar una afición']}
+          url={APPS.rueda}
+          accion="Abrir la rueda de la vida"
+        >
+          <RuedaVida />
+        </Tarjeta>
+        <Tarjeta
+          tema="emociones"
+          titulo="Com estam?"
+          idioma="ca"
+          texto="Parte de una emoción grande y acércate, poco a poco, a la palabra que encaja con lo que sientes."
+          camino={['Miedo', 'Inquietud', 'Nervios']}
+          url={APPS.comEstam}
+          accion="Abrir Com estam?"
+        >
+          <RuedaEmociones />
+        </Tarjeta>
+      </main>
+      <footer>
+        <p>Lo que anotas es tuyo. Sin anuncios, sin rachas y sin prisa.</p>
+        <p>
+          Estas ruedas ayudan a mirar, no diagnostican. Si hoy pesa demasiado, habla con alguien de confianza. En una urgencia, llama al{' '}
+          <a href="tel:112">112</a>.
+        </p>
+      </footer>
+    </div>
+  )
+}
