@@ -6,7 +6,6 @@ import { RuedaVida } from './ruedas/RuedaVida'
 interface TarjetaProps {
   tema: 'vida' | 'emociones'
   titulo: string
-  idioma?: string
   texto: string
   /** Pasos que resumen lo que hace la app, de izquierda a derecha. */
   camino: readonly string[]
@@ -21,7 +20,7 @@ const Flecha = () => (
   </svg>
 )
 
-function Tarjeta({ tema, titulo, idioma, texto, camino, url, accion, children }: TarjetaProps) {
+function Tarjeta({ tema, titulo, texto, camino, url, accion, children }: TarjetaProps) {
   return (
     <article className={`tarjeta ${tema}`}>
       {children}
@@ -34,7 +33,7 @@ function Tarjeta({ tema, titulo, idioma, texto, camino, url, accion, children }:
         ))}
       </div>
       <div className="texto">
-        <h2 lang={idioma}>{titulo}</h2>
+        <h2>{titulo}</h2>
         <p>{texto}</p>
       </div>
       {url ? (
@@ -68,12 +67,11 @@ export function App() {
         </Tarjeta>
         <Tarjeta
           tema="emociones"
-          titulo="Com estam?"
-          idioma="ca"
+          titulo="Rueda de los sentimientos"
           texto="Parte de una emoción grande y acércate, poco a poco, a la palabra que encaja con lo que sientes."
           camino={['Miedo', 'Inquietud', 'Nervios']}
           url={APPS.comEstam}
-          accion="Abrir Com estam?"
+          accion="Abrir la rueda de los sentimientos"
         >
           <RuedaEmociones />
         </Tarjeta>
