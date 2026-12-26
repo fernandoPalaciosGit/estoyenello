@@ -5,6 +5,11 @@
 - [Rueda de la vida](https://rueda.estoyenello.app/): se puntúan ocho áreas del 1 al 10, se ve la forma que dibujan y se elige un paso pequeño para una de ellas. Incluye una hoja en blanco para imprimir.
 - [Com estam?, rueda de las emociones](https://comestam.estoyenello.app/): se parte de una emoción grande y se llega a la palabra que encaja. Permite registrar un momento y guardarlo en un diario privado.
 
+## Guías
+
+- [Qué es la rueda de la vida y cómo hacerla](https://estoyenello.app/rueda-de-la-vida): áreas, preguntas, pasos y cómo leer el resultado.
+- [Rueda de las emociones: lista y significado](https://estoyenello.app/rueda-de-las-emociones): 8 familias, 24 emociones con su definición y 48 matices.
+
 Lo que cada persona anota se guarda solo en su navegador.
 
 Uso: gratis, en español, sin cuenta ni anuncios. No diagnostica ni sustituye a un profesional. En una urgencia en España, el 112.

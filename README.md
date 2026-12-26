@@ -18,7 +18,7 @@ pnpm test && pnpm lint && pnpm build
 
 ## Buscadores y asistentes de IA
 
-Al compilar, `src/prerender.tsx` escribe la portada entera en el HTML, porque muchos robots no ejecutan JavaScript. Título, descripción y datos estructurados están en `index.html`; los permisos, en `public/robots.txt`; las páginas, en `public/sitemap.xml`; el resumen para asistentes, en `public/llms.txt`.
+`src/prerender.tsx` escribe la portada y las dos guías (`src/guias/`) en el HTML, porque muchos robots no ejecutan JavaScript. Título, descripción y datos estructurados están en cada `.html` de la raíz; los permisos, en `public/robots.txt`; las páginas, en `public/sitemap.xml`; el resumen para asistentes, en `public/llms.txt`.
 
 ## Publicación
 

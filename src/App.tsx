@@ -77,6 +77,10 @@ export function App() {
         </Tarjeta>
       </main>
       <footer>
+        <p>
+          Para saber más: <a href="/rueda-de-la-vida">qué es la rueda de la vida</a> y{' '}
+          <a href="/rueda-de-las-emociones">qué significa cada emoción</a>.
+        </p>
         <p>Lo que anotas es tuyo. Sin anuncios, sin rachas y sin prisa.</p>
         <p>
           Estas ruedas ayudan a mirar, no diagnostican. Si hoy pesa demasiado, habla con alguien de confianza. En una urgencia, llama al{' '}
