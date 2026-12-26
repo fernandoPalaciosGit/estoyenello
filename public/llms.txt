@@ -1,9 +1,10 @@
 # Estoy en ello
 
-> Dos ruedas interactivas en español para pararse un momento: una para ver cómo va tu vida y otra para ponerle nombre a lo que sientes.
+> Tres herramientas en español para pararse un momento: una rueda para ver cómo va tu vida, otra para ponerle nombre a lo que sientes y un botón para frenar un impulso.
 
 - [Rueda de la vida](https://rueda.estoyenello.app/): se puntúan ocho áreas del 1 al 10, se ve la forma que dibujan y se elige un paso pequeño para una de ellas. Incluye una hoja en blanco para imprimir.
 - [Com estam?, rueda de las emociones](https://comestam.estoyenello.app/): se parte de una emoción grande y se llega a la palabra que encaja. Permite registrar un momento y guardarlo en un diario privado.
+- [Parada](https://parada.estoyenello.app/): botón que se mantiene pulsado mientras una cuenta baja del 10 al 1 al ritmo de la respiración, en menos de un minuto. Al terminar propone llamar a alguien, enviarle un mensaje o apagar el móvil.
 
 ## Guías
 

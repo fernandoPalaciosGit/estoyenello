@@ -22,6 +22,7 @@ p { text-wrap: pretty; }
 
 header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px; padding: clamp(40px, 5vw, 64px) 4px clamp(28px, 3vw, 40px); }
 h1 { font-size: clamp(52px, 8vw, 96px); line-height: 1; font-weight: 800; letter-spacing: -0.035em; }
+header a { color: var(--tinta); font-weight: 750; }
 header p { max-width: 440px; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.4; color: var(--suave); }
 
 main, footer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px; }
@@ -31,6 +32,19 @@ main, footer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min
 .tarjeta > svg { display: block; width: 100%; max-width: 460px; margin: 0 auto; }
 .vida { background: #fff0c2; }
 .emociones { background: var(--berenjena); color: #fff; font-family: 'Figtree Variable', Figtree, system-ui, sans-serif; }
+/* Ocupa la fila entera; con sitio, el botón va a la izquierda y el texto a la derecha. */
+.parada { grid-column: 1 / -1; background: linear-gradient(#050404 45%, #182a32); color: #f7efec; }
+.parada > svg { max-width: 340px; margin-block: -12px; }
+.latido { animation: latir 1.8s ease-in-out infinite; }
+@keyframes latir { 0%, 45%, 100% { transform: none; } 12% { transform: scale(1.045); } 21% { transform: scale(1.01); } 30% { transform: scale(1.03); } }
+@media (min-width: 960px) {
+  .parada { display: grid; background-image: linear-gradient(105deg, #050404 45%, #182a32); grid-template: 1fr auto auto auto 1fr / 1fr 1fr; column-gap: 56px; }
+  .parada > svg { grid-area: 1 / 1 / -1 / 2; align-self: center; }
+  .parada > :not(svg) { grid-column: 2; }
+  .parada .texto { grid-row: 2; }
+  .parada .camino { grid-row: 3; justify-content: flex-start; padding: 0 8px; }
+  .parada :is(.abrir, .pronto) { grid-row: 4; }
+}
 
 .camino { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; font-size: 15px; font-weight: 750; }
 .camino span { padding: 9px 16px; border-radius: 22px; background: #fff; }
@@ -39,8 +53,12 @@ main, footer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min
 .emociones .camino span { border-radius: 14px; }
 .emociones .camino span:nth-of-type(1) { background: #b9a3f7; }
 .emociones .camino span:nth-of-type(2) { background: #cdbdf9; }
+.parada .camino { color: #10252a; }
+.parada .camino span:nth-of-type(1) { background: #f0b09c; }
+.parada .camino span:nth-of-type(2) { background: #b0d0ce; }
+.parada .camino span:nth-of-type(3) { background: #eef5f3; }
 .flecha { width: 18px; height: 18px; fill: none; stroke: var(--tinta); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.emociones .flecha { stroke: #fff; }
+:is(.emociones, .parada) .flecha { stroke: #fff; }
 
 .texto { container-type: inline-size; flex-grow: 1; display: flex; flex-direction: column; gap: 8px; padding: 0 8px; font-size: 18px; }
 /* El tamaño sigue al ancho de la tarjeta: el título más largo ocupa siempre una sola línea. */
@@ -48,6 +66,7 @@ h2 { white-space: nowrap; font-size: min(8cqi, 38px); line-height: 1.1; font-wei
 .emociones h2, .familias { font-family: 'Gabarito Variable', Gabarito, 'Figtree Variable', sans-serif; font-weight: 700; }
 .emociones h2 { letter-spacing: 0; }
 .emociones .texto p { color: #eadcec; }
+.parada .texto p { color: #d3e0df; }
 
 .abrir, .pronto { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 6px 12px; text-align: center; border-radius: 28px; font-weight: 750; }
 .abrir { background: var(--tinta); color: #fff; text-decoration: none; }
@@ -59,6 +78,7 @@ h2 { white-space: nowrap; font-size: min(8cqi, 38px); line-height: 1.1; font-wei
 .emociones :is(.abrir, .pronto) { border-radius: 16px; font-weight: 600; }
 .emociones .abrir { background: #ffd23f; color: #2a1230; }
 .emociones .pronto { color: #ffd23f; }
+.parada .abrir { background: #f7efec; color: #1b1110; }
 
 @media (hover: hover) {
   .tarjeta:has(.abrir):hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgb(51 19 59 / 0.2); }

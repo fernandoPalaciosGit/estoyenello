@@ -1,10 +1,11 @@
 import { Fragment, type ReactNode } from 'react'
 import { APPS } from './apps'
+import { Ojo } from './Ojo'
 import { RuedaEmociones } from './ruedas/RuedaEmociones'
 import { RuedaVida } from './ruedas/RuedaVida'
 
 interface TarjetaProps {
-  tema: 'vida' | 'emociones'
+  tema: 'vida' | 'emociones' | 'parada'
   titulo: string
   texto: string
   /** Pasos que resumen lo que hace la app, de izquierda a derecha. */
@@ -52,7 +53,10 @@ export function App() {
     <div className="pagina">
       <header>
         <h1>Estoy en ello</h1>
-        <p>Dos ruedas para pararte un momento: una para ver cómo va tu vida y otra para ponerle nombre a lo que sientes.</p>
+        <p>
+          Dos ruedas para ver cómo va tu vida y ponerle nombre a lo que sientes, y un{' '}
+          {APPS.parada ? <a href={APPS.parada}>botón para frenar un impulso</a> : 'botón para frenar un impulso'}.
+        </p>
       </header>
       <main>
         <Tarjeta
@@ -75,6 +79,16 @@ export function App() {
         >
           <RuedaEmociones />
         </Tarjeta>
+        <Tarjeta
+          tema="parada"
+          titulo="Botón de parada"
+          texto="Cuando llega un impulso, mantén el dedo en el botón y respira mientras la cuenta baja del 10 al 1. Dura menos de un minuto."
+          camino={['Pulsa', 'Respira', 'Llama']}
+          url={APPS.parada}
+          accion="Abrir el botón de parada"
+        >
+          <Ojo />
+        </Tarjeta>
       </main>
       <footer>
         <p>
@@ -83,7 +97,7 @@ export function App() {
         </p>
         <p>Lo que anotas es tuyo. Sin anuncios, sin rachas y sin prisa.</p>
         <p>
-          Estas ruedas ayudan a mirar, no diagnostican. Si hoy pesa demasiado, habla con alguien de confianza. En una urgencia, llama al{' '}
+          Estas herramientas ayudan, no diagnostican. Si hoy pesa demasiado, habla con alguien de confianza. En una urgencia, llama al{' '}
           <a href="tel:112">112</a>.
         </p>
       </footer>

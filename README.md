@@ -13,6 +13,7 @@ pnpm test && pnpm lint && pnpm build
 ```
 
 - Las direcciones de las aplicaciones están en `src/apps.ts`. Con `null`, la tarjeta dice «Muy pronto».
+- El botón de parada se dibuja en `src/Ojo.tsx`, con los colores de la app.
 - Las ruedas se dibujan en `src/ruedas/` con funciones puras de geometría.
 - Las cabeceras de seguridad están en `public/_headers`.
 
