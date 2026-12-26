@@ -1,8 +1,9 @@
-import { Fragment, type ReactNode } from 'react'
+import { Fragment, useRef, type ReactNode } from 'react'
 import { APPS } from './apps'
 import { Ojo } from './Ojo'
 import { RuedaEmociones } from './ruedas/RuedaEmociones'
 import { RuedaVida } from './ruedas/RuedaVida'
+import { useAnimarAlVer } from './useAnimarAlVer'
 
 interface TarjetaProps {
   tema: 'vida' | 'emociones' | 'parada'
@@ -22,8 +23,10 @@ const Flecha = () => (
 )
 
 function Tarjeta({ tema, titulo, texto, camino, url, accion, children }: TarjetaProps) {
+  const ref = useRef<HTMLElement>(null)
+  useAnimarAlVer(ref)
   return (
-    <article className={`tarjeta ${tema}`}>
+    <article ref={ref} className={`tarjeta ${tema}`}>
       {children}
       <div className="camino">
         {camino.map((paso, i) => (

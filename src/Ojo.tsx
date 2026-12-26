@@ -1,9 +1,9 @@
-/** El botón rojo de Parada en reposo, con los mismos colores que en la app. Late despacio. */
+/** El botón rojo de Parada en reposo, con los mismos colores que en la app. Late despacio, y el halo acompaña cada latido. */
 export const Ojo = () => (
   <svg className="ojo" viewBox="-180 -180 360 360" role="img" aria-label="Botón rojo encendido sobre fondo negro">
     <defs>
       <radialGradient id="ojo-halo">
-        <stop offset="0.3" stopColor="#d71c0a" stopOpacity={0.42} />
+        <stop offset="0.3" stopColor="#d71c0a" stopOpacity={0.55} />
         <stop offset="1" stopColor="#d71c0a" stopOpacity={0} />
       </radialGradient>
       <radialGradient id="ojo-rojo">
@@ -21,7 +21,7 @@ export const Ojo = () => (
       </radialGradient>
     </defs>
     <g className="latido">
-      <circle r={178} fill="url(#ojo-halo)" />
+      <circle className="halo" r={148} fill="url(#ojo-halo)" />
       <circle r={112} fill="url(#ojo-rojo)" />
       <ellipse cy={-62} rx={56} ry={21} fill="url(#ojo-brillo)" />
     </g>

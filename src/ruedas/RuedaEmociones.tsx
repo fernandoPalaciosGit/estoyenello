@@ -42,7 +42,7 @@ export function RuedaEmociones() {
           )
         })}
       </g>
-      <g stroke="#fff" strokeWidth={5} strokeLinejoin="round">
+      <g className="tramos" stroke="#fff" strokeWidth={5} strokeLinejoin="round">
         {CAMINO.map(({ d, color }) => (
           <path key={d} d={d} fill={color} />
         ))}

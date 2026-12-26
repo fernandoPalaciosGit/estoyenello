@@ -18,6 +18,9 @@ const AREAS = [
 
 type Tonos = (typeof AREAS)[number]['tonos']
 
+/** El área de la flecha sube un punto cuando la tarjeta se anima; en reposo, el paso no se ve. */
+const ELEGIDA = 'Ocio'
+
 /** El color se intensifica con el nivel, igual que en la app. */
 const colorNivel = ([vacio, medio, intenso]: Tonos, nivel: number) =>
   nivel <= 6 ? mezclar(vacio, medio, 0.25 + (0.75 * nivel) / 6) : mezclar(medio, intenso, (nivel - 6) / 4)
@@ -39,18 +42,26 @@ export function RuedaVida() {
                 <path key={j} d={corona(radio(j), radio(j + 1) + 0.4, a, b)} fill={colorNivel(tonos, j + 1)} />
               ))}
             </g>
+            {nombre === ELEGIDA && (
+              <path className="paso" opacity={0} d={corona(radio(nota), radio(nota + 1), a, b)} fill={colorNivel(tonos, nota + 2)} />
+            )}
             <path d={corona(R0, R, a, b)} fill="none" stroke="#fff" strokeWidth={4} strokeLinejoin="round" />
             <text x={x} y={y - 2} fontSize={16.5} fontWeight={750}>
               {nombre}
             </text>
-            <text x={x} y={y + 19} fontSize={19} fontWeight={800}>
+            <text className={nombre === ELEGIDA ? 'antes' : undefined} x={x} y={y + 19} fontSize={19} fontWeight={800}>
               {nota}
             </text>
+            {nombre === ELEGIDA && (
+              <text className="despues" opacity={0} x={x} y={y + 19} fontSize={19} fontWeight={800}>
+                {nota + 1}
+              </text>
+            )}
           </g>
         )
       })}
       <circle r={29} fill="#fff0c2" stroke="#fff" strokeWidth={4} />
-      <path d="M0 -180C-3 -190 -9 -196 -9 -203A9 9 0 0 1 9 -203C9 -196 3 -190 0 -180Z" fill="#1d1b20" stroke="#fff" strokeWidth={2.5} />
+      <path className="aguja" d="M0 -180C-3 -190 -9 -196 -9 -203A9 9 0 0 1 9 -203C9 -196 3 -190 0 -180Z" fill="#1d1b20" stroke="#fff" strokeWidth={2.5} />
     </svg>
   )
 }
