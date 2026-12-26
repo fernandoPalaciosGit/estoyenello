@@ -53,10 +53,6 @@ export function App() {
     <div className="pagina">
       <header>
         <h1>Estoy en ello</h1>
-        <p>
-          Dos ruedas para ver cómo va tu vida y ponerle nombre a lo que sientes, y un{' '}
-          {APPS.parada ? <a href={APPS.parada}>botón para frenar un impulso</a> : 'botón para frenar un impulso'}.
-        </p>
       </header>
       <main>
         <Tarjeta
