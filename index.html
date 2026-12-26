@@ -4,12 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#ffffff" />
-    <meta name="robots" content="noindex" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://estoyenello.app/" />
     <link rel="icon" href="/icono.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icono-180.png" />
-    <meta name="description" content="Elige una rueda y párate un momento." />
+    <meta name="description" content="Dos ruedas para pararte un momento: puntúa ocho áreas de tu vida o ponle nombre a lo que sientes. Gratis, sin cuenta y sin anuncios." />
+    <!-- Nombre bajo el icono al añadirla a la pantalla de inicio: el título es más largo. -->
+    <meta name="apple-mobile-web-app-title" content="Estoy en ello" />
     <!-- Vista previa al compartir: icono cuadrado y pequeño, con dirección absoluta. -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Estoy en ello" />
+    <meta property="og:locale" content="es_ES" />
     <meta property="og:title" content="Estoy en ello" />
     <meta property="og:description" content="Elige una rueda y párate un momento." />
     <meta property="og:url" content="https://estoyenello.app/" />
@@ -18,10 +23,35 @@
     <meta property="og:image:width" content="180" />
     <meta property="og:image:height" content="180" />
     <meta name="twitter:card" content="summary" />
-    <title>Estoy en ello</title>
+    <title>Estoy en ello: rueda de la vida y rueda de las emociones</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://estoyenello.app/#web",
+            "name": "Estoy en ello",
+            "url": "https://estoyenello.app/",
+            "inLanguage": "es",
+            "description": "Dos ruedas para pararte un momento: puntúa ocho áreas de tu vida o ponle nombre a lo que sientes. Gratis, sin cuenta y sin anuncios.",
+            "publisher": {
+              "@id": "https://estoyenello.app/#organizacion"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://estoyenello.app/#organizacion",
+            "name": "Estoy en ello",
+            "url": "https://estoyenello.app/",
+            "logo": "https://estoyenello.app/icono-180.png"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--entrada--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

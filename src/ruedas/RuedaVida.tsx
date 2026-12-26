@@ -34,7 +34,7 @@ export function RuedaVida() {
         return (
           <g key={nombre} textAnchor="middle" fill="#1d1b20">
             <path d={corona(R0, R, a, b)} fill={tonos[0]} />
-            <g className="nota" style={{ animationDelay: `${i * 60}ms` }}>
+            <g className="nota">
               {Array.from({ length: nota }, (_, j) => (
                 <path key={j} d={corona(radio(j), radio(j + 1) + 0.4, a, b)} fill={colorNivel(tonos, j + 1)} />
               ))}

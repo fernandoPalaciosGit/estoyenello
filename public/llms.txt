@@ -1,0 +1,10 @@
+# Estoy en ello
+
+> Dos ruedas interactivas en español para pararse un momento: una para ver cómo va tu vida y otra para ponerle nombre a lo que sientes.
+
+- [Rueda de la vida](https://rueda.estoyenello.app/): se puntúan ocho áreas del 1 al 10, se ve la forma que dibujan y se elige un paso pequeño para una de ellas. Incluye una hoja en blanco para imprimir.
+- [Com estam?, rueda de las emociones](https://comestam.estoyenello.app/): se parte de una emoción grande y se llega a la palabra que encaja. Permite registrar un momento y guardarlo en un diario privado.
+
+Lo que cada persona anota se guarda solo en su navegador.
+
+Uso: gratis, en español, sin cuenta ni anuncios. No diagnostica ni sustituye a un profesional. En una urgencia en España, el 112.

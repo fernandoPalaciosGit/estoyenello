@@ -16,6 +16,10 @@ pnpm test && pnpm lint && pnpm build
 - Las ruedas se dibujan en `src/ruedas/` con funciones puras de geometría.
 - Las cabeceras de seguridad están en `public/_headers`.
 
+## Buscadores y asistentes de IA
+
+Al compilar, `src/prerender.tsx` escribe la portada entera en el HTML, porque muchos robots no ejecutan JavaScript. Título, descripción y datos estructurados están en `index.html`; los permisos, en `public/robots.txt`; las páginas, en `public/sitemap.xml`; el resumen para asistentes, en `public/llms.txt`.
+
 ## Publicación
 
 Cloudflare Workers sirve `dist` en la raíz del dominio (`wrangler.jsonc`). Con el repositorio conectado, cada subida a `main` se publica sola:

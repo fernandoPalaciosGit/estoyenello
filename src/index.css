@@ -66,6 +66,14 @@ h2 { white-space: nowrap; font-size: min(8cqi, 38px); line-height: 1.1; font-wei
 
 /* Cada área crece hasta su nota al entrar. */
 .nota { transform-origin: 0 0; animation: crecer 0.8s cubic-bezier(0.2, 0, 0, 1) backwards; }
+/* En la hoja de estilos y no en el HTML: la CSP no admite atributos style. */
+g:nth-child(2) > .nota { animation-delay: 60ms; }
+g:nth-child(3) > .nota { animation-delay: 120ms; }
+g:nth-child(4) > .nota { animation-delay: 180ms; }
+g:nth-child(5) > .nota { animation-delay: 240ms; }
+g:nth-child(6) > .nota { animation-delay: 300ms; }
+g:nth-child(7) > .nota { animation-delay: 360ms; }
+g:nth-child(8) > .nota { animation-delay: 420ms; }
 @keyframes crecer { from { transform: scale(0.18); } }
 
 footer { row-gap: 16px; padding: 40px 0 56px; color: var(--suave); }
