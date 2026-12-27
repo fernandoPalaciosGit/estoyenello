@@ -3,5 +3,8 @@
   "name": "estoyenello",
   "compatibility_date": "2026-12-25",
   "assets": { "directory": "./dist" },
-  "routes": [{ "pattern": "estoyenello.app", "custom_domain": true }]
+  "routes": [{ "pattern": "estoyenello.app", "custom_domain": true }],
+  // Vista previa de cada rama en workers.dev: `wrangler preview` exige el bloque, aunque vaya vacío.
+  "preview_urls": true,
+  "previews": {}
 }
