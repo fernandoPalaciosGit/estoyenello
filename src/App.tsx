@@ -1,12 +1,13 @@
 import { Fragment, useRef, type ReactNode } from 'react'
 import { APPS } from './apps'
+import { Mallorca } from './mallorca/Mallorca'
 import { Ojo } from './Ojo'
 import { RuedaEmociones } from './ruedas/RuedaEmociones'
 import { RuedaVida } from './ruedas/RuedaVida'
 import { useAnimarAlVer } from './useAnimarAlVer'
 
 interface TarjetaProps {
-  tema: 'vida' | 'emociones' | 'parada'
+  tema: 'vida' | 'emociones' | 'parada' | 'pobles'
   titulo: string
   texto: string
   /** Pasos que resumen lo que hace la app, de izquierda a derecha. */
@@ -88,6 +89,16 @@ export function App() {
         >
           <Ojo />
         </Tarjeta>
+        <Tarjeta
+          tema="pobles"
+          titulo="Pobles de Mallorca"
+          texto="Recorre la isla en relieve, toca un pueblo y descubre de dónde viene su nombre y qué puedes hacer allí todo el año."
+          camino={['Mallorca', 'Algaida', 'Historia']}
+          url={APPS.pobles}
+          accion="Abrir el mapa de los pueblos"
+        >
+          <Mallorca />
+        </Tarjeta>
       </main>
       <footer>
         <p>
@@ -98,6 +109,9 @@ export function App() {
         <p>
           Estas herramientas ayudan, no diagnostican. Si hoy pesa demasiado, habla con alguien de confianza. En una urgencia, llama al{' '}
           <a href="tel:112">112</a>.
+        </p>
+        <p>
+          El mapa de Mallorca es obra derivada de <a href="https://www.icgib.org">icgib.org</a>, CC BY.
         </p>
       </footer>
     </div>
