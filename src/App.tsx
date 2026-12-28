@@ -1,7 +1,7 @@
 import { Fragment, useRef, type ReactNode } from 'react'
 import { APPS } from './apps'
 import { Mallorca } from './mallorca/Mallorca'
-import { Ojo } from './Ojo'
+import { Parada } from './Parada'
 import { RuedaEmociones } from './ruedas/RuedaEmociones'
 import { RuedaVida } from './ruedas/RuedaVida'
 import { useAnimarAlVer } from './useAnimarAlVer'
@@ -87,7 +87,7 @@ export function App() {
           url={APPS.parada}
           accion="Abrir el botón de parada"
         >
-          <Ojo />
+          <Parada />
         </Tarjeta>
         <Tarjeta
           tema="pobles"
