@@ -1,3 +1,4 @@
+import { COLORES } from './coloresFlor'
 import { DefinicionesFlor, Flor } from './Flor'
 import { DefinicionesOjo, Ojo } from './Ojo'
 
@@ -12,15 +13,20 @@ export const Parada = () => (
     <defs>
       <DefinicionesFlor />
       <DefinicionesOjo />
+      <clipPath id="lado-flor">
+        <path d={`${CORTE}H-400V-230Z`} />
+      </clipPath>
     </defs>
     <g transform="translate(420 236)">
       <Ojo />
     </g>
     <path d={`${CORTE}H-400V-230Z`} fill="url(#flor-papel)" />
+    <circle cx={149} cy={175} r={230} fill="url(#flor-sol)" clipPath="url(#lado-flor)" />
+    <path className="noche" d={`${CORTE}H-400V-230Z`} fill="url(#flor-noche)" />
     <g fill="none" strokeWidth={4}>
-      <path d={TRAZO} stroke="#d4483a" transform="translate(-5 0)" />
-      <path d={TRAZO} stroke="#f4489c" transform="translate(5 0)" />
-      <path d={TRAZO} stroke="#16a08c" />
+      {COLORES.map((color, i) => (
+        <path key={color} d={TRAZO} stroke={color} transform={`translate(${i * 5 - 5} 0)`} />
+      ))}
     </g>
     <g transform="translate(12 58) scale(0.18)">
       <Flor />
