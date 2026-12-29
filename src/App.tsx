@@ -103,8 +103,8 @@ export function App() {
         <Tarjeta
           tema="barris"
           titulo="Barris de Palma"
-          texto="Recorre la ciudad en relieve, toca un barrio y descubre de dónde viene su nombre y qué puedes hacer allí todo el año."
-          camino={['Palma', 'El Molinar', 'Historia']}
+          texto="Recorre la ciudad en relieve, toca un barrio y míralo levantarse con sus calles y sus casas."
+          camino={['Palma', 'El Molinar', 'Calles']}
           url={APPS.barris}
           accion="Abrir el mapa de los barrios"
         >
