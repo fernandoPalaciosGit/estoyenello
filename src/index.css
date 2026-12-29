@@ -133,6 +133,17 @@ g:nth-child(8) > .nota { animation-delay: 420ms; }
 /* Y la flor despierta pétalo a pétalo, como en la cuenta. A la vez amanece. En reposo ya está despierta. */
 .noche { opacity: 0; }
 .viva .noche { animation: apagar 2.6s ease-in-out var(--espera) backwards; }
+/* La sonrisa se gana: boca recta, media sonrisa y sonrisa entera, como dibujos sucesivos. Los ojos llegan con la media sonrisa. */
+:is(.seria, .media) { opacity: 0; }
+.viva :is(.seria, .media, .sonrisa, .ojos) { animation: 2.6s linear var(--espera) backwards; }
+.viva .seria { animation-name: seria; }
+.viva .media { animation-name: media; }
+.viva .sonrisa { animation-name: sonrisa; }
+.viva .ojos { animation-name: ojos; }
+@keyframes seria { 0%, 34% { opacity: 1; } 40%, 100% { opacity: 0; } }
+@keyframes media { 0%, 34% { opacity: 0; } 40%, 70% { opacity: 1; } 76%, 100% { opacity: 0; } }
+@keyframes ojos { 0%, 34% { opacity: 0; } 40%, 100% { opacity: 1; } }
+@keyframes sonrisa { 0%, 70% { opacity: 0; } 76%, 100% { opacity: 1; } }
 .viva .petalos .color { animation: encender 0.6s cubic-bezier(0.2, 0, 0, 1) calc(var(--espera) + var(--petalo, 0s)) backwards; }
 .petalos > g:nth-child(2) { --petalo: 0.22s; }
 .petalos > g:nth-child(3) { --petalo: 0.44s; }
