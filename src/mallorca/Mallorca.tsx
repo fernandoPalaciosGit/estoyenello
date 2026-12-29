@@ -1,3 +1,4 @@
+import { MANO } from '../mano'
 import { ALGAIDA, TERMINOS } from './terminos'
 
 /** Del llano a la Tramuntana, con los verdes del relieve de la app. */
@@ -9,9 +10,6 @@ const MAR = [
   [84, 0.16],
   [44, 0.26],
 ] as const
-
-const MANO =
-  'M15 30V7.5a4.5 4.5 0 0 1 9 0V21c.6-1.7 2-2.5 3.7-2.5 2 0 3.5 1.3 3.9 3 .8-.9 1.9-1.4 3.2-1.4 2.1 0 3.7 1.4 4 3.3.7-.6 1.6-.9 2.6-.9 2.3 0 4 1.8 4 4.1V37c0 9-5.6 15-14.4 15-6.3 0-10-2.4-13.2-7.3L8.3 33.6c-1.2-1.9-.8-4.2.9-5.3 1.7-1.1 3.8-.7 5.1.9Z'
 
 /** Los pueblos de Mallorca con Algaida levantada, como al tocarla en pobles. */
 export const Mallorca = () => (
