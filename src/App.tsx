@@ -1,13 +1,14 @@
 import { Fragment, useRef, type ReactNode } from 'react'
 import { APPS } from './apps'
 import { Mallorca } from './mallorca/Mallorca'
+import { Palma } from './palma/Palma'
 import { Parada } from './Parada'
 import { RuedaEmociones } from './ruedas/RuedaEmociones'
 import { RuedaVida } from './ruedas/RuedaVida'
 import { useAnimarAlVer } from './useAnimarAlVer'
 
 interface TarjetaProps {
-  tema: 'vida' | 'emociones' | 'parada' | 'pobles'
+  tema: 'vida' | 'emociones' | 'parada' | 'pobles' | 'barris'
   titulo: string
   texto: string
   /** Pasos que resumen lo que hace la app, de izquierda a derecha. */
@@ -98,6 +99,16 @@ export function App() {
           accion="Abrir el mapa de los pueblos"
         >
           <Mallorca />
+        </Tarjeta>
+        <Tarjeta
+          tema="barris"
+          titulo="Barris de Palma"
+          texto="Recorre la ciudad en relieve, toca un barrio y míralo levantarse con sus calles y sus casas."
+          camino={['Palma', 'El Molinar', 'Calles']}
+          url={APPS.barris}
+          accion="Abrir el mapa de los barrios"
+        >
+          <Palma />
         </Tarjeta>
       </main>
       <footer>

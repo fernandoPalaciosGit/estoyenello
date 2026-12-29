@@ -43,18 +43,22 @@ main, footer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min
 /* También la fila entera, al revés: el texto a la izquierda y la isla a la derecha. */
 .pobles { grid-column: 1 / -1; background: linear-gradient(#0f7583, #0b5468 60%); color: #fff; font-family: 'Figtree Variable', Figtree, system-ui, sans-serif; }
 .pobles > svg { max-width: 620px; overflow: visible; }
+/* La ciudad, a la izquierda, sobre la luz de la tarde. */
+.barris { grid-column: 1 / -1; background: linear-gradient(#ffe3cc, #fbc4a2); font-family: 'Figtree Variable', Figtree, system-ui, sans-serif; }
+.barris > svg { max-width: 620px; overflow: visible; }
 @media (min-width: 960px) {
-  :is(.parada, .pobles) { display: grid; grid-template: 1fr auto auto auto 1fr / 1fr 1fr; column-gap: 56px; }
+  :is(.parada, .pobles, .barris) { display: grid; grid-template: 1fr auto auto auto 1fr / 1fr 1fr; column-gap: 56px; }
   .parada { background-image: linear-gradient(105deg, #050404 45%, #182a32); }
   .pobles { background-image: linear-gradient(255deg, #0f7583, #0b5468 60%); }
-  :is(.parada, .pobles) > svg { grid-area: 1 / 1 / -1 / 2; align-self: center; }
+  .barris { background-image: linear-gradient(105deg, #ffe3cc, #fbc4a2); }
+  :is(.parada, .pobles, .barris) > svg { grid-area: 1 / 1 / -1 / 2; align-self: center; }
   .parada > svg { align-self: stretch; height: calc(100% + 2 * var(--margen)); margin: calc(-1 * var(--margen)) 0 calc(-1 * var(--margen)) calc(-1 * var(--margen)); border-radius: 36px 0 0 36px; }
   .pobles > svg { grid-column: 2; }
-  .parada > :not(svg) { grid-column: 2; }
+  :is(.parada, .barris) > :not(svg) { grid-column: 2; }
   .pobles > :not(svg) { grid-column: 1; }
-  :is(.parada, .pobles) .texto { grid-row: 2; }
-  :is(.parada, .pobles) .camino { grid-row: 3; justify-content: flex-start; padding: 0 8px; }
-  :is(.parada, .pobles) :is(.abrir, .pronto) { grid-row: 4; }
+  :is(.parada, .pobles, .barris) .texto { grid-row: 2; }
+  :is(.parada, .pobles, .barris) .camino { grid-row: 3; justify-content: flex-start; padding: 0 8px; }
+  :is(.parada, .pobles, .barris) :is(.abrir, .pronto) { grid-row: 4; }
 }
 
 .camino { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; font-size: 15px; font-weight: 750; }
@@ -73,14 +77,19 @@ main, footer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min
 .pobles .camino span:nth-of-type(1) { background: #8fd6cd; }
 .pobles .camino span:nth-of-type(2) { background: #ff8a73; }
 .pobles .camino span:nth-of-type(3) { background: #f3dfb4; }
+.barris .camino { color: #3d1a10; font-weight: 650; }
+.barris .camino span { padding-inline: 12px; }
+.barris .camino span:nth-of-type(1) { background: #8fd6cd; }
+.barris .camino span:nth-of-type(2) { background: #ff8a73; }
+.barris .camino span:nth-of-type(3) { background: #fff6e6; }
 .flecha { width: 18px; height: 18px; fill: none; stroke: var(--tinta); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 :is(.emociones, .parada, .pobles) .flecha { stroke: #fff; }
 
 .texto { container-type: inline-size; flex-grow: 1; display: flex; flex-direction: column; gap: 8px; padding: 0 8px; font-size: 18px; }
 /* El tamaño sigue al ancho de la tarjeta: el título más largo ocupa siempre una sola línea. */
 h2 { white-space: nowrap; font-size: min(8cqi, 38px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
-:is(.emociones, .pobles) h2, .familias { font-family: 'Gabarito Variable', Gabarito, 'Figtree Variable', sans-serif; font-weight: 700; }
-:is(.emociones, .pobles) h2 { letter-spacing: 0; }
+:is(.emociones, .pobles, .barris) h2, .familias { font-family: 'Gabarito Variable', Gabarito, 'Figtree Variable', sans-serif; font-weight: 700; }
+:is(.emociones, .pobles, .barris) h2 { letter-spacing: 0; }
 .emociones .texto p { color: #eadcec; }
 .parada .texto p { color: #d3e0df; }
 .pobles .texto p { color: #dcefee; }
@@ -97,6 +106,7 @@ h2 { white-space: nowrap; font-size: min(8cqi, 38px); line-height: 1.1; font-wei
 .emociones .pronto { color: #ffd23f; }
 .parada .abrir { background: #f7efec; color: #1b1110; }
 .pobles .abrir { background: #fdfdfb; color: #0f2e3a; }
+.barris .abrir { background: #7a2b18; color: #fff; }
 
 @media (hover: hover) {
   .tarjeta:has(.abrir):hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgb(51 19 59 / 0.2); }
@@ -164,6 +174,15 @@ g:nth-child(8) > .nota { animation-delay: 420ms; }
 .viva .hueco { animation: encender 0.5s calc(var(--espera) + 0.9s) backwards; transform-origin: 507px 439px; }
 @keyframes pulsar { from { opacity: 0; transform: translate(150px, 130px); } 35% { opacity: 1; } 50% { transform: none; } 58% { transform: translateY(8px); } }
 @keyframes levantar { from { transform: none; fill: #b3c776; } 30% { fill: #e2492f; } }
+
+/* Barris: igual, con un barrio entero que sale del suelo y su molino, que gira una vuelta. */
+.barris .camino span:nth-of-type(2) { --turno: 0.9s; }
+.barris .camino span:nth-of-type(3) { --turno: 1.8s; }
+.alzado, .barris .mano { transform: translateY(-46px); }
+.viva .alzado { animation: alzar 0.8s cubic-bezier(0.2, 0, 0, 1) calc(var(--espera) + 0.9s) backwards; }
+.viva .aspas { animation: girar 2.4s cubic-bezier(0.3, 0, 0.2, 1) calc(var(--espera) + 1.2s); }
+@keyframes alzar { from { transform: none; } }
+@keyframes girar { to { transform: rotate(360deg); } }
 
 /* Rueda de la vida: la flecha señala el 3, llega el paso pequeño y el área sube a 4. */
 .vida .camino span:nth-of-type(2) { --turno: 1.1s; }

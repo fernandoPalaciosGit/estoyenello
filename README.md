@@ -15,6 +15,7 @@ pnpm test && pnpm lint && pnpm build
 - Las direcciones de las aplicaciones están en `src/apps.ts`. Con `null`, la tarjeta dice «Muy pronto».
 - La tarjeta de parada (`src/Parada.tsx`) enseña sus dos modalidades, `src/Flor.tsx` y `src/Ojo.tsx`, con los colores de la app.
 - El mapa de Mallorca se dibuja en `src/mallorca/` con los términos municipales de pobles (obra derivada de icgib.org, CC BY).
+- La maqueta de Palma (`src/palma/`) es un dibujo inventado: no usa los límites oficiales de los barrios.
 - Las ruedas se dibujan en `src/ruedas/` con funciones puras de geometría.
 - Las ruedas se animan una vez al verse y al pasar el ratón (`src/useAnimarAlVer.ts`); solo el ojo late y la flor se mece siempre. Con movimiento reducido no se mueve nada.
 - Las cabeceras de seguridad están en `public/_headers`.
