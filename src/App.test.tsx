@@ -10,7 +10,7 @@ describe('portada', () => {
     expect(screen.getAllByRole('article')).toHaveLength(4)
     expect(screen.getByRole('img', { name: /Rueda de la vida/ })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: /Rueda de emociones/ })).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: /Botón rojo/ })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: /una flor sonriente y un ojo rojo/ })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: /Mapa de Mallorca/ })).toBeInTheDocument()
   })
 
